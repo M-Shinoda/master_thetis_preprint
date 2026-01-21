@@ -1,5 +1,6 @@
 .vscode/
 *.log
 *.pdf
+!pdf/template-frame.pdf
 *.synctex
 __latexindent_temp.tex
