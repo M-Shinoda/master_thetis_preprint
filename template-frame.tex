@@ -1,0 +1,107 @@
+\documentclass[xelatex, twocolumn, 10pt, a4paper, ja=standard]{bxjsarticle}
+% \documentclass[twocolumn,10pt,a4paper]{bxjsarticle} % jsarticleの代わりにbxjsarticleを使用
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{zxjatype} % 日本語組版対応
+\usepackage[ipaex]{zxjafont} % 日本語フォント設定（IPAexフォント）
+\usepackage{makecell}
+\usepackage{amsmath}
+
+
+% 英語タイトルなどを併用する場合は↓も推奨
+\usepackage[T1]{fontenc}
+\usepackage{titlesec}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+
+% 図の参照用コマンド
+\newcommand{\figref}[1]{\figurename\ref{#1}}
+% 表の参照用コマンド
+\newcommand{\tabref}[1]{\tablename\ref{#1}}
+% 式の参照用コマンド
+\newcommand{\eqrefname}[1]{Eq.~(\ref{#1})}
+
+
+%
+% 東京電機大学
+% システムデザイン工学研究科
+% 梗概のテンプレート
+%
+% 20240612
+% 20240614 jsarticle版
+%
+
+% ページ設定
+\textheight
+255mm
+\textwidth
+170mm
+\topmargin
+-17mm
+\oddsidemargin
+-5mm
+\evensidemargin
+0mm
+\columnsep
+8mm
+
+% section,subsectionのフォントサイズの設定
+\usepackage{titlesec}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+
+% 図の設定
+\usepackage{graphicx}
+\renewcommand{\figurename}{Fig.} % 図->Fig.
+
+% 表の設定
+\renewcommand{\tablename}{Table} % 表->Table
+
+% 図表の上下の余白を縮小
+\setlength{\floatsep}{5pt} % 本文中の図表間の余白
+\setlength{\textfloatsep}{10pt} % 本文と図表の間の余白
+% \setlength{\intextsep}{5pt} % 本文中に配置された図表の上下余白
+\setlength{\abovecaptionskip}{1pt} % キャプション上の余白
+\setlength{\belowcaptionskip}{1pt} % キャプション下の余白
+
+% 概要の見出しの設定
+\renewcommand{\abstractname}{\bfseries ABSTRACT} % 概要->ABSTRACT
+
+% maketileの設定(jsarticle用)
+\makeatletter
+\def\etitle#1{\def\@etitle{#1}}
+\def\id#1{\def\@id{#1}}
+\def\teacher#1{\def\@teacher{#1}}
+
+\def\@maketitle{
+%\vspace*{-15mm}%
+\begin{center}\fontsize{14pt}{18pt}\selectfont%
+{\bfseries \@title \par}% タイトル部分
+\fontsize{12pt}{16pt}\selectfont%
+{\bfseries \@etitle \par}% 英語タイトル部分
+\end{center} \begin{flushright}\fontsize{11pt}{15pt}\selectfont%
+\begin{tabular}[t]{l}%
+{\@author \par} \\% 学籍番号 氏名部分
+{\@teacher \par} \\% 指導教員部分
+\end{tabular}%
+\par\vskip 1.5em\end{flushright} \ifvoid\@abstractbox\else\centerline{\box\@abstractbox}\vskip1.5em\fi % abstract環境部分(jsarticle用)
+}
+\makeatother
+
+\input{title_author}
+
+% ドキュメント
+\begin{document}
+  % 行間の調整（最後に調整する）
+  \baselineskip 12pt
+
+  % アブストラクト（概要）
+  %\begin{abstract}
+  %\end{abstract}
+
+  \maketitle
+
+  \input{main}
+
+  \input{bib}
+\end{document}
