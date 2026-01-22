@@ -49,6 +49,10 @@
 \usepackage{titlesec}
 \titleformat*{\section}{\large\bfseries}
 \titleformat*{\subsection}{\normalsize\bfseries}
+% section, subsectionの前後の余白を調整
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+% \titlespacing*{\subsection}{0pt}{6pt}{3pt}
+% \titlespacing*{\subsubsection}{0pt}{4pt}{2pt}
 
 % 図の設定
 \usepackage{graphicx}
@@ -92,6 +96,7 @@
 
 % ドキュメント
 \begin{document}
+\pagestyle{empty}
   % 行間の調整（最後に調整する）
   \baselineskip 12pt
 
